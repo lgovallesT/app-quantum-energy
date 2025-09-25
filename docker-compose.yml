@@ -1,0 +1,22 @@
+services:
+  terraform:
+    image: hashicorp/terraform:1.6.6
+    working_dir: /work
+    volumes:
+      - ./infra/terraform:/work
+      - ~/.aws:/root/.aws:ro
+    environment:
+      AWS_PROFILE: default
+      AWS_REGION: us-east-1
+    entrypoint: ["/bin/sh","-lc"]
+
+  aws:
+    image: amazon/aws-cli:2.17.0
+    working_dir: /work
+    volumes:
+      - ./:/work
+      - ~/.aws:/root/.aws:ro
+    environment:
+      AWS_PROFILE: default
+      AWS_REGION: us-east-1
+    entrypoint: ["/bin/sh","-lc"]
